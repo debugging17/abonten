@@ -17,25 +17,27 @@ A modern, full-featured social media platform built with Next.js, React, and Gra
 ## 🛠️ Tech Stack
 
 **Frontend:**
-- Next.js 15.5.4
-- React 19.1.1
-- TailwindCSS 3.3.3
+- Next.js 16.5
+- React 19.3
+- TailwindCSS 4
+- Apollo Client 4
 
 **Backend & Data:**
-- Supabase (Authentication & Database)
-- GraphQL with Apollo Client
+- Supabase (Authentication, Database & GraphQL)
+- GraphQL 17
 - NewsData.io API
 
 **Development:**
-- GraphQL Code Generator
-- ESLint
+- GraphQL Code Generator 8
+- ESLint 9 (flat config) + eslint-config-next
+- TypeScript 5
 - PostCSS
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ installed
+- Node.js 20.9+ installed
 - Supabase account
 - NewsData.io API key (optional, for news feed)
 
@@ -63,6 +65,8 @@ NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 NEXT_PUBLIC_SUPABASE_GRAPHQL_URL=your_graphql_endpoint
 NEWSDATA_API_KEY=your_newsdata_api_key
+# Only needed for `npm run codegen` — keep secret, never commit
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 ```
 
 4. Run the development server:

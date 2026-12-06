@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { resolveAvatarLetter, timeSince } from '../../lib/utils';
 
 export default function PostList({
@@ -67,10 +68,13 @@ export default function PostList({
                             {post.media && post.media.length > 0 && (
                                 <div className={`mt-3 gap-2 ${post.media.length === 1 ? 'grid grid-cols-1' : 'grid grid-cols-2'}`}>
                                     {post.media.map((url, idx) => (
-                                        <img
+                                        <Image
                                             key={idx}
                                             src={url}
                                             alt={`Post media ${idx + 1}`}
+                                            width={800}
+                                            height={600}
+                                            unoptimized
                                             className={`w-full object-cover rounded-lg cursor-pointer hover:opacity-90 transition ${post.media.length === 1 ? 'h-96 max-h-[500px]' : 'h-64'
                                                 }`}
                                             onClick={() => setLightboxImage(url)}

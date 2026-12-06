@@ -3,18 +3,9 @@ import React, { useEffect, useState } from 'react';
 // Small theme toggle using Tailwind's `dark` class on <html>
 export default function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
-  const [theme, setTheme] = useState('system');
+  const [theme, setTheme] = useState('light');
 
-  useEffect(() => {
-    setMounted(true);
-    // Load preference
-    const stored = typeof window !== 'undefined' ? localStorage.getItem('theme') : null;
-    const prefersDark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial = stored || (prefersDark ? 'dark' : 'light');
-    applyTheme(initial);
-  }, []);
-
-  const applyTheme = (next) => {
+  function applyTheme(next) {
     const root = document.documentElement;
     if (next === 'dark') {
       root.classList.add('dark');
@@ -23,7 +14,27 @@ export default function ThemeToggle() {
     }
     localStorage.setItem('theme', next);
     setTheme(next);
-  };
+  }
+
+  useEffect(() => {
+    const stored = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initial = stored || (prefersDark ? 'dark' : 'light');
+
+    const root = document.documentElement;
+    if (initial === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    localStorage.setItem('theme', initial);
+
+    const frame = requestAnimationFrame(() => {
+      setTheme(initial);
+      setMounted(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   if (!mounted) return null;
 

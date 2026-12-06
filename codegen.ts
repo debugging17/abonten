@@ -21,7 +21,7 @@ const config: CodegenConfig = {
       },
     },
   ],
-  documents: ['pages/**/*.js', 'lib/graphql/**/*.js'],
+  documents: ['pages/**/*.{js,jsx,ts,tsx}', 'components/**/*.{js,jsx,ts,tsx}', 'lib/graphql/**/*.{js,ts}'],
   generates: {
     'lib/graphql/generated/': {
       preset: 'client',

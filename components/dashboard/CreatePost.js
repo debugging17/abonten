@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { useMutation } from '@apollo/client';
+import Image from 'next/image';
+import { useMutation } from '@apollo/client/react';
 import { CREATE_POST } from '../../lib/graphql/queries';
 
 export default function CreatePost({
@@ -114,7 +115,7 @@ export default function CreatePost({
                         <div className="mt-4 grid grid-cols-2 gap-2">
                             {postMedia.map((url, index) => (
                                 <div key={index} className="relative group">
-                                    <img src={url} alt={`Upload ${index + 1}`} className="w-full h-40 object-cover rounded-lg" />
+                                    <Image src={url} alt={`Upload ${index + 1}`} width={320} height={160} unoptimized className="w-full h-40 object-cover rounded-lg" />
                                     <button
                                         onClick={() => handleRemoveMedia(index)}
                                         className="absolute top-2 right-2 p-1.5 rounded-full bg-black/70 text-white opacity-0 group-hover:opacity-100 transition"

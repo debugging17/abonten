@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { gsap } from 'gsap';
@@ -30,21 +30,12 @@ const MAP_LAYOUT = {
 export default function AnimatedSplashScreen({ onFinished, duration = 15000 }) {
   const container = useRef(null);
   const mapContainer = useRef(null);
-  const progress = useRef(0);
+  const progressObj = useRef({ value: 0 });
   const finishedRef = useRef(false);
   const [activeCity, setActiveCity] = useState(null);
+  const [progress, setProgress] = useState(0);
 
-  const segmentCount = 18;
-  const filledSegments = useMemo(() =>
-    Math.min(
-      segmentCount,
-      Math.round(Math.max(0, Math.min(progress.current, 1)) * segmentCount),
-    ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [progress.current],
-  );
-
-  const { contextSafe } = useGSAP(
+  useGSAP(
     () => {
       const tl = gsap.timeline({
         onComplete: () => {
@@ -104,11 +95,12 @@ export default function AnimatedSplashScreen({ onFinished, duration = 15000 }) {
       );
 
       tl.to(
-        progress,
+        progressObj.current,
         {
-          current: 1,
+          value: 1,
           duration: duration / 1000 - tl.duration(),
           ease: 'linear',
+          onUpdate: () => setProgress(progressObj.current.value),
         },
         0,
       );
@@ -152,7 +144,7 @@ export default function AnimatedSplashScreen({ onFinished, duration = 15000 }) {
     }
   };
 
-  const handleCityClick = contextSafe((city) => {
+  const handleCityClick = (city) => {
     setActiveCity(city);
     const scale = 3.5;
     const xPercent = (50 - parseFloat(city.left)) * scale;
@@ -167,19 +159,15 @@ export default function AnimatedSplashScreen({ onFinished, duration = 15000 }) {
     });
 
     // Fade out other badges
-    gsap.to('.hub-badge', {
+    gsap.to(mapContainer.current?.querySelectorAll('.hub-badge'), {
       autoAlpha: 0,
       scale: 0,
       duration: 0.5,
       overwrite: true,
     });
+  };
 
-    // Show only active badge (custom logic or just keep it hidden and show a detail card?)
-    // Let's keep the active one visible but scaled down inversely? 
-    // Or simpler: hide all badges and show a "Welcome to [City]" overlay.
-  });
-
-  const handleBackToMap = contextSafe(() => {
+  const handleBackToMap = () => {
     setActiveCity(null);
     gsap.to(mapContainer.current, {
       scale: 1,
@@ -189,14 +177,14 @@ export default function AnimatedSplashScreen({ onFinished, duration = 15000 }) {
       ease: 'power4.inOut',
     });
 
-    gsap.to('.hub-badge', {
+    gsap.to(mapContainer.current?.querySelectorAll('.hub-badge'), {
       autoAlpha: 1,
       scale: 1,
       duration: 0.5,
       delay: 0.5,
       stagger: 0.05,
     });
-  });
+  };
 
   return (
     <div
@@ -252,14 +240,14 @@ export default function AnimatedSplashScreen({ onFinished, duration = 15000 }) {
                   Initializing Nexus
                 </p>
                 <span className="text-xs font-mono text-slate-400">
-                  {Math.round(Math.min(1, Math.max(0, progress.current)) * 100)}%
+                  {Math.round(Math.min(1, Math.max(0, progress)) * 100)}%
                 </span>
               </div>
 
               <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
                 <div
                   className="absolute inset-y-0 left-0 bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300 ease-out"
-                  style={{ width: `${Math.min(1, Math.max(0, progress.current)) * 100}%` }}
+                  style={{ width: `${Math.min(1, Math.max(0, progress)) * 100}%` }}
                 />
               </div>
             </div>

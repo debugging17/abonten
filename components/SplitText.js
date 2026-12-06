@@ -26,13 +26,9 @@ export default function SplitText({
   const [fontsLoaded, setFontsLoaded] = useState(false);
 
   useEffect(() => {
-    if (document.fonts.status === 'loaded') {
+    document.fonts.ready.then(() => {
       setFontsLoaded(true);
-    } else {
-      document.fonts.ready.then(() => {
-        setFontsLoaded(true);
-      });
-    }
+    });
   }, []);
 
   useGSAP(

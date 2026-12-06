@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { supabase } from '../lib/supabaseClient';
 import Link from 'next/link';
 
@@ -77,9 +78,9 @@ export default function Signup() {
         >
           <span className="sr-only">Go to home</span>
           {/* Light mode logo */}
-          <img src="/img/logo.svg" alt="App logo" className="h-12 md:h-14 w-auto object-contain drop-shadow-md block dark:hidden" />
+          <Image src="/img/logo.png" alt="App logo" width={304} height={75} className="h-12 md:h-14 w-auto object-contain drop-shadow-md block dark:hidden" />
           {/* Dark mode logo */}
-          <img src="/img/darkmodelogo.svg" alt="App logo dark" className="h-12 md:h-14 w-auto object-contain drop-shadow-md hidden dark:block" />
+          <Image src="/img/darkmodelogo.png" alt="App logo dark" width={264} height={60} className="h-12 md:h-14 w-auto object-contain drop-shadow-md hidden dark:block" />
         </Link>
       </div>
 

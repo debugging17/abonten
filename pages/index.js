@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { supabase } from '../lib/supabaseClient';
@@ -20,12 +21,15 @@ export default function Home() {
       router.replace('/splash');
       return;
     }
-    setReady(true);
-    
-    // Check Supabase configuration on mount
-    if (!supabase) {
-      setError('⚠️ Supabase is not configured. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local and restart the server.');
-    }
+    const frame = requestAnimationFrame(() => {
+      setReady(true);
+
+      // Check Supabase configuration on mount
+      if (!supabase) {
+        setError('⚠️ Supabase is not configured. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local and restart the server.');
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, [router]);
 
   if (!ready) {
@@ -82,20 +86,22 @@ export default function Home() {
         >
           <span className="sr-only">Go to home</span>
           {/* Light mode logo */}
-          <img 
-            src="/img/logo.svg" 
-            alt="Abɔnten" 
-            className="h-20 md:h-24 w-auto object-contain drop-shadow-md block dark:hidden" 
-            loading="eager"
-            onError={(e) => { e.target.style.display = 'none'; }}
+          <Image
+            src="/img/logo.png"
+            alt="Abɔnten"
+            width={304}
+            height={75}
+            className="h-20 md:h-24 w-auto object-contain drop-shadow-md block dark:hidden"
+            priority
           />
           {/* Dark mode logo */}
-          <img 
-            src="/img/darkmodelogo.svg" 
-            alt="Abɔnten" 
-            className="h-16 md:h-20 w-auto object-contain drop-shadow-md hidden dark:block" 
-            loading="eager"
-            onError={(e) => { e.target.style.display = 'none'; }}
+          <Image
+            src="/img/darkmodelogo.png"
+            alt="Abɔnten"
+            width={264}
+            height={60}
+            className="h-16 md:h-20 w-auto object-contain drop-shadow-md hidden dark:block"
+            priority
           />
         </Link>
       </div>
@@ -206,9 +212,11 @@ export default function Home() {
       {/* Right-side illustration (full height, flush to right, no overlap) */}
       <div className="hidden md:block absolute right-0 top-0 bottom-0 w-[64%] z-10 overflow-hidden rounded-tl-[260px] rounded-bl-[64px] dark:rounded-tl-[160px] dark:rounded-bl-[52px]">
         {/* Light mode illustration */}
-        <img
-          src="/img/llus1.png"
+        <Image
+          src="/img/llus1.jpg"
           alt="Login illustration"
+          width={1408}
+          height={768}
           className="w-full h-full object-cover object-center scale-[1.18] translate-x-10 md:translate-x-16 lg:translate-x-20 xl:translate-x-24 origin-center block dark:hidden"
         />
         {/* Dark mode video illustration */}
