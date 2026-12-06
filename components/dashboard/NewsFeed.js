@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { safeHttpUrl } from '../../lib/safeUrl';
 
 export default function NewsFeed({ initialArticles = [], initialError = null }) {
     const [newsArticles, setNewsArticles] = useState(initialArticles);
@@ -81,7 +82,7 @@ export default function NewsFeed({ initialArticles = [], initialError = null }) 
                 {newsArticles.slice(0, 5).map(article => (
                     <li key={article.link || article.title} className="hover:underline">
                         <a
-                            href={article.link || article.url || '#'}
+                            href={safeHttpUrl(article.link || article.url)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="block"

@@ -1,7 +1,15 @@
+const UPSTREAM_TIMEOUT_MS = 8000;
+
 export default async function handler(req, res) {
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    res.status(405).json({ error: 'Method not allowed.' });
+    return;
+  }
+
   const apiKey = process.env.NEWSDATA_API_KEY;
   if (!apiKey) {
-    res.status(500).json({ error: 'News API key is not configured.' });
+    res.status(503).json({ error: 'News service is not configured.' });
     return;
   }
 
@@ -15,16 +23,19 @@ export default async function handler(req, res) {
   });
 
   try {
-    const response = await fetch(`https://newsdata.io/api/1/news?${params.toString()}`);
+    const response = await fetch(`https://newsdata.io/api/1/news?${params.toString()}`, {
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
     if (!response.ok) {
-      const text = await response.text();
-      res.status(response.status).json({ error: `News request failed: ${text}` });
+      // Don't leak upstream error bodies to clients
+      res.status(502).json({ error: 'News service is temporarily unavailable.' });
       return;
     }
 
     const payload = await response.json();
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
     res.status(200).json({ articles: Array.isArray(payload?.results) ? payload.results : [] });
-  } catch (error) {
-    res.status(500).json({ error: error instanceof Error ? error.message : 'Unexpected error fetching news.' });
+  } catch {
+    res.status(502).json({ error: 'News service is temporarily unavailable.' });
   }
 }
