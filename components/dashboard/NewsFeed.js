@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 
 export default function NewsFeed({ initialArticles = [], initialError = null }) {
     const [newsArticles, setNewsArticles] = useState(initialArticles);
@@ -6,7 +6,7 @@ export default function NewsFeed({ initialArticles = [], initialError = null }) 
     const [currentNewsError, setCurrentNewsError] = useState(initialError);
     const hasNewsError = Boolean(currentNewsError);
 
-    const fetchNews = async () => {
+    const fetchNews = useCallback(async () => {
         try {
             setNewsLoading(true);
             setCurrentNewsError(null);
@@ -22,17 +22,18 @@ export default function NewsFeed({ initialArticles = [], initialError = null }) 
         } finally {
             setNewsLoading(false);
         }
-    };
+    }, []);
 
     useEffect(() => {
         if (newsArticles.length === 0 && !initialError) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional fetch-on-mount
             fetchNews();
         }
         const interval = setInterval(() => {
             fetchNews();
         }, 5 * 60 * 1000);
         return () => clearInterval(interval);
-    }, []);
+    }, [fetchNews, newsArticles.length, initialError]);
 
     return (
         <div className="w-full rounded-xl border border-slate-200 bg-white px-6 py-4 dark:border-slate-700 dark:bg-slate-800 lg:min-w-[260px] xl:min-w-[280px]">

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { useQuery } from '@apollo/client';
+import { useQuery } from '@apollo/client/react';
 import { supabase } from '../lib/supabaseClient';
 import { apolloClient } from '../lib/apolloClient';
 import { GET_POSTS, GET_USERS } from '../lib/graphql/queries';
@@ -426,9 +427,12 @@ function DashboardContent({ initialNewsArticles, newsError }) {
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
-          <img
+          <Image
             src={lightboxImage}
             alt="Expanded view"
+            width={1600}
+            height={1200}
+            unoptimized
             className="max-w-full max-h-[90vh] object-contain rounded-lg"
             onClick={(e) => e.stopPropagation()}
           />

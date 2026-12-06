@@ -1,5 +1,5 @@
 import '../styles/globals.css';
-import { ApolloProvider } from '@apollo/client';
+import { ApolloProvider } from '@apollo/client/react';
 import { apolloClient } from '../lib/apolloClient';
 import ThemeToggle from '../components/ThemeToggle';
 

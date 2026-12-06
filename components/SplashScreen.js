@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import SplitText from './SplitText';
@@ -121,9 +122,11 @@ export default function SplashScreen({ onFinished, duration = 3800 }) {
               className="relative block w-fit focus:outline-none focus-visible:ring-2 focus-visible:ring-[#354BAE]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
             >
               <span className="sr-only">Go to home</span>
-              <img
-                src="/img/logo.svg"
+              <Image
+                src="/img/logo.png"
                 alt="Project Nexus logo"
+                width={304}
+                height={75}
                 className="h-20 w-auto drop-shadow-[0_18px_45px_rgba(99,102,241,0.3)] md:h-24"
               />
               <div className="absolute inset-x-0 -bottom-5 h-1.5 rounded-full bg-gradient-to-r from-sky-400 via-emerald-300 to-indigo-400 blur-md opacity-80" />
